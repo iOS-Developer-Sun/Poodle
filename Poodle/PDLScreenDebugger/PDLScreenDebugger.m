@@ -31,6 +31,14 @@ static PDLScreenDebuggerWindow *PDLScreenDebuggerDebuggerWindow;
     PDLViewDebuggerWindow *viewDebuggerWindow = [[PDLViewDebuggerWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     viewDebuggerWindow.debuggingView = view;
 
+    if ([NSProcessInfo processInfo].operatingSystemVersion.majorVersion >= 13) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunguarded-availability"
+#pragma clang diagnostic ignored "-Wunguarded-availability-new"
+        viewDebuggerWindow.windowScene = view.window.windowScene;
+#pragma clang diagnostic pop
+    }
+
     [viewDebuggerWindow makeKeyAndVisible];
 
     PDLScreenDebuggerDebuggerWindow = viewDebuggerWindow;
@@ -45,6 +53,17 @@ static PDLScreenDebuggerWindow *PDLScreenDebuggerDebuggerWindow;
 
     PDLLayerDebuggerWindow *layerDebuggerWindow = [[PDLLayerDebuggerWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     layerDebuggerWindow.debuggingLayer = layer;
+
+    if ([NSProcessInfo processInfo].operatingSystemVersion.majorVersion >= 13) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunguarded-availability"
+#pragma clang diagnostic ignored "-Wunguarded-availability-new"
+        UIView *layerDelegate = (UIView *)layer.delegate;
+        if ([layerDelegate isKindOfClass:[UIView class]]) {
+            layerDebuggerWindow.windowScene = layerDelegate.window.windowScene;
+        }
+#pragma clang diagnostic pop
+    }
 
     [layerDebuggerWindow makeKeyAndVisible];
 
