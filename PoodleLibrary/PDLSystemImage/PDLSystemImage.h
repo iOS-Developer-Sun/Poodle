@@ -41,6 +41,9 @@
 @property (readonly) NSString *crashLogString;
 @property (readonly) NSString *versionString;
 
+@property (readonly) BOOL isExecuteSystemImage;
+@property (readonly) BOOL isApplicationFrameworkSystemImage;
+
 + (const void *)executeHeader;
 + (instancetype)executeSystemImage;
 + (instancetype)systemImageWithHeader:(const void *)header;
@@ -52,6 +55,8 @@
 - (void)enumerateNonLazySymbolPointers:(void(^)(PDLSystemImage *systemImage, const char *symbol, void **address))action;
 - (void)enumerateLazySymbolPointers:(void(^)(PDLSystemImage *systemImage, const char *symbol, void **address))action;
 - (void)enumerateSymbolPointers:(void(^)(PDLSystemImage *systemImage, pdl_nlist *nlist, const char *symbol, void **address))action;
+
++ (instancetype)executeSystemImageWithAddress:(const void *)address;
 
 - (BOOL)dump:(NSString *)path;
 

@@ -472,6 +472,33 @@ static void pdl_systemImageRemoved(const struct mach_header *header, intptr_t vm
     }
 }
 
+- (BOOL)isExecuteSystemImage {
+    return [self.path isEqualToString:NSBundle.mainBundle.executablePath];
+}
+
+- (BOOL)isApplicationFrameworkSystemImage {
+    NSString *frameworksPath = [[NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"Frameworks"] stringByStandardizingPath];
+    NSString *imagePath = [self.path stringByStandardizingPath];
+    BOOL ret = [imagePath hasPrefix:[frameworksPath stringByAppendingString:@"/"]];
+    return ret;
+}
+
++ (instancetype)executeSystemImageWithAddress:(const void *)address {
+    if (!address) {
+        return nil;
+    }
+
+    uintptr_t targetAddress = (uintptr_t)address;
+    PDLSystemImage *found = nil;
+    for (PDLSystemImage *image in self.systemImages) {
+        if (targetAddress >= image.address && targetAddress < image.endAddress) {
+            found = image;
+            break;
+        }
+    }
+    return found;
+}
+
 - (BOOL)dump:(NSString *)path {
     NSMutableData *data = [[NSMutableData alloc] init];
     pdl_mach_object *machObject = self.machObject;

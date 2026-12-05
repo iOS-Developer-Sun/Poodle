@@ -2,7 +2,7 @@ Release arm64e
 ---------------- t ______PDL_THREAD_FAKE_END_____
 ---------------- T _pdl_builtin_frame_address
     start:                0x4 ______PDL_THREAD_FAKE_END_____
-    length:               0x180
+    length:               0x184
 arm64e/pdl_thread.o:
 (__TEXT,__text) section
 ______PDL_THREAD_FAKE_END_____:
@@ -70,7 +70,7 @@ ______PDL_THREAD_FAKE_END_____:
       f8:	29 41 00 91	add	x9, x9, #0x10
       fc:	08 05 00 d1	sub	x8, x8, #0x1
      100:	48 fe ff b5	cbnz	x8, 0xc8
-     104:	0d 00 00 14	b	0x138
+     104:	0e 00 00 14	b	0x13c
      108:	00 00 80 d2	mov	x0, #0x0
      10c:	ba fd ff 35	cbnz	w26, 0xc0
      110:	df 06 00 71	cmp	w22, #0x1
@@ -82,23 +82,24 @@ ______PDL_THREAD_FAKE_END_____:
      128:	03 00 00 14	b	0x134
      12c:	b9 02 00 f9	str	x25, [x21]
      130:	08 01 80 52	mov	w8, #0x8
-     134:	a0 6a 28 f8	str	x0, [x21, x8]
-     138:	e0 03 15 aa	mov	x0, x21
-     13c:	e1 03 14 aa	mov	x1, x20
-     140:	a2 03 5a f8	ldur	x2, [x29, #-0x60]
-     144:	00 00 00 94	bl	______PDL_THREAD_FAKE_BEGIN_____
-     148:	a8 83 5a f8	ldur	x8, [x29, #-0x58]
-     14c:	09 00 00 90	adrp	x9, ___stack_chk_guard@GOTPAGE
-     150:	29 01 40 f9	ldr	x9, [x9, ___stack_chk_guard@GOTPAGEOFF]
-     154:	29 01 40 f9	ldr	x9, [x9]
-     158:	3f 01 08 eb	cmp	x9, x8
-     15c:	21 01 00 54	b.ne	0x180
-     160:	bf 43 01 d1	sub	sp, x29, #0x50
-     164:	fd 7b 45 a9	ldp	x29, x30, [sp, #0x50]
-     168:	f4 4f 44 a9	ldp	x20, x19, [sp, #0x40]
-     16c:	f6 57 43 a9	ldp	x22, x21, [sp, #0x30]
-     170:	f8 5f 42 a9	ldp	x24, x23, [sp, #0x20]
-     174:	fa 67 41 a9	ldp	x26, x25, [sp, #0x10]
-     178:	fc 6f c6 a8	ldp	x28, x27, [sp], #0x60
-     17c:	ff 0f 5f d6	retab
-     180:	00 00 00 94	bl	___stack_chk_fail
+     134:	a8 02 08 8b	add	x8, x21, x8
+     138:	00 01 00 f9	str	x0, [x8]
+     13c:	e0 03 15 aa	mov	x0, x21
+     140:	e1 03 14 aa	mov	x1, x20
+     144:	a2 03 5a f8	ldur	x2, [x29, #-0x60]
+     148:	00 00 00 94	bl	______PDL_THREAD_FAKE_BEGIN_____
+     14c:	a8 83 5a f8	ldur	x8, [x29, #-0x58]
+     150:	09 00 00 90	adrp	x9, ___stack_chk_guard@GOTPAGE
+     154:	29 01 40 f9	ldr	x9, [x9, ___stack_chk_guard@GOTPAGEOFF]
+     158:	29 01 40 f9	ldr	x9, [x9]
+     15c:	3f 01 08 eb	cmp	x9, x8
+     160:	21 01 00 54	b.ne	0x184
+     164:	bf 43 01 d1	sub	sp, x29, #0x50
+     168:	fd 7b 45 a9	ldp	x29, x30, [sp, #0x50]
+     16c:	f4 4f 44 a9	ldp	x20, x19, [sp, #0x40]
+     170:	f6 57 43 a9	ldp	x22, x21, [sp, #0x30]
+     174:	f8 5f 42 a9	ldp	x24, x23, [sp, #0x20]
+     178:	fa 67 41 a9	ldp	x26, x25, [sp, #0x10]
+     17c:	fc 6f c6 a8	ldp	x28, x27, [sp], #0x60
+     180:	ff 0f 5f d6	retab
+     184:	00 00 00 94	bl	___stack_chk_fail
