@@ -49,14 +49,13 @@
 + (instancetype)systemImageWithHeader:(const void *)header;
 + (instancetype)systemImageWithPath:(NSString *)path;
 + (instancetype)systemImageWithName:(NSString *)name;
++ (instancetype)systemImageContainingAddress:(const void *)address;
 + (NSArray *)systemImages;
 
 - (instancetype)initWithMachObject:(pdl_mach_object *)machObject;
 - (void)enumerateNonLazySymbolPointers:(void(^)(PDLSystemImage *systemImage, const char *symbol, void **address))action;
 - (void)enumerateLazySymbolPointers:(void(^)(PDLSystemImage *systemImage, const char *symbol, void **address))action;
 - (void)enumerateSymbolPointers:(void(^)(PDLSystemImage *systemImage, pdl_nlist *nlist, const char *symbol, void **address))action;
-
-+ (instancetype)executeSystemImageWithAddress:(const void *)address;
 
 - (BOOL)dump:(NSString *)path;
 

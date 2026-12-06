@@ -174,6 +174,22 @@ static void pdl_systemImageRemoved(const struct mach_header *header, intptr_t vm
     }
 }
 
++ (instancetype)systemImageContainingAddress:(const void *)address {
+    if (!address) {
+        return nil;
+    }
+
+    uintptr_t targetAddress = (uintptr_t)address;
+    PDLSystemImage *found = nil;
+    for (PDLSystemImage *image in self.systemImages) {
+        if (targetAddress >= image.address && targetAddress < image.endAddress) {
+            found = image;
+            break;
+        }
+    }
+    return found;
+}
+
 + (NSArray *)systemImages {
     NSArray *systemImages = nil;
     @synchronized (_systemImages) {
@@ -481,22 +497,6 @@ static void pdl_systemImageRemoved(const struct mach_header *header, intptr_t vm
     NSString *imagePath = [self.path stringByStandardizingPath];
     BOOL ret = [imagePath hasPrefix:[frameworksPath stringByAppendingString:@"/"]];
     return ret;
-}
-
-+ (instancetype)executeSystemImageWithAddress:(const void *)address {
-    if (!address) {
-        return nil;
-    }
-
-    uintptr_t targetAddress = (uintptr_t)address;
-    PDLSystemImage *found = nil;
-    for (PDLSystemImage *image in self.systemImages) {
-        if (targetAddress >= image.address && targetAddress < image.endAddress) {
-            found = image;
-            break;
-        }
-    }
-    return found;
 }
 
 - (BOOL)dump:(NSString *)path {

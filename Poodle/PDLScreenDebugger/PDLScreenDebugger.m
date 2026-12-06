@@ -35,7 +35,11 @@ static PDLScreenDebuggerWindow *PDLScreenDebuggerDebuggerWindow;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunguarded-availability"
 #pragma clang diagnostic ignored "-Wunguarded-availability-new"
-        viewDebuggerWindow.windowScene = view.window.windowScene;
+        UIWindow *viewWindow = (UIWindow *)view;
+        if (![viewWindow isKindOfClass:[UIWindow class]]) {
+            viewWindow = view.window;
+        }
+        viewDebuggerWindow.windowScene = viewWindow.windowScene;
 #pragma clang diagnostic pop
     }
 
@@ -58,9 +62,12 @@ static PDLScreenDebuggerWindow *PDLScreenDebuggerDebuggerWindow;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunguarded-availability"
 #pragma clang diagnostic ignored "-Wunguarded-availability-new"
-        UIView *layerDelegate = (UIView *)layer.delegate;
-        if ([layerDelegate isKindOfClass:[UIView class]]) {
-            layerDebuggerWindow.windowScene = layerDelegate.window.windowScene;
+        UIWindow *viewWindow = (UIWindow *)layer.delegate;
+        if ([viewWindow isKindOfClass:[UIView class]]) {
+            if (![viewWindow isKindOfClass:[UIWindow class]]) {
+                viewWindow = viewWindow.window;
+            }
+            layerDebuggerWindow.windowScene = viewWindow.windowScene;
         }
 #pragma clang diagnostic pop
     }
